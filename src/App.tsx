@@ -8,7 +8,6 @@ import { HelmetProvider } from "react-helmet-async";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import About from "./pages/About";
-import Attorneys from "./pages/Attorneys";
 import Contact from "./pages/Contact";
 import FAQ from "./pages/FAQ";
 import Locations from "./pages/Locations";
@@ -27,8 +26,13 @@ import WorkplaceInjuries from "./pages/WorkplaceInjuries";
 import WrongfulDeath from "./pages/WrongfulDeath";
 import FamilyLaw from "./pages/FamilyLaw";
 import CriminalDefense from "./pages/CriminalDefense";
-import BusinessLaw from "./pages/BusinessLaw";
-import EstatePlanning from "./pages/EstatePlanning";
+import BusinessLaw from "./pages/practices/BusinessLaw";
+import Construction from "./pages/practices/Construction";
+import Employment from "./pages/practices/Employment";
+import EstatePlanning from "./pages/practices/EstatePlanning";
+import Estates from "./pages/practices/Estates";
+import Litigation from "./pages/practices/Litigation";
+import RealEstate from "./pages/practices/RealEstate";
 import MedicalMalpractice from "./pages/MedicalMalpractice";
 import JohnsonCityBankruptcy from "./pages/locations/JohnsonCityBankruptcy";
 import BristolBankruptcy from "./pages/locations/BristolBankruptcy";
@@ -83,7 +87,6 @@ const App = () => (
             <Route path="/our-process" element={<OurProcess />} />
             <Route path="/cost-and-fees" element={<CostAndFees />} />
             <Route path="/about" element={<About />} />
-            <Route path="/attorneys" element={<Attorneys />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/faq" element={<FAQ />} />
             <Route path="/locations" element={<Locations />} />
@@ -103,6 +106,13 @@ const App = () => (
             <Route path="/family-law" element={<FamilyLaw />} />
             <Route path="/criminal-defense" element={<CriminalDefense />} />
             <Route path="/business-law" element={<BusinessLaw />} />
+            <Route path="/practices/business-law" element={<BusinessLaw />} />
+            <Route path="/practices/construction" element={<Construction />} />
+            <Route path="/practices/employment" element={<Employment />} />
+            <Route path="/practices/estate-planning" element={<EstatePlanning />} />
+            <Route path="/practices/estates" element={<Estates />} />
+            <Route path="/practices/litigation" element={<Litigation />} />
+            <Route path="/practices/real-estate" element={<RealEstate />} />
             <Route path="/estate-planning" element={<EstatePlanning />} />
             <Route path="/medical-malpractice" element={<MedicalMalpractice />} />
             <Route path="/locations/johnson-city/bankruptcy" element={<JohnsonCityBankruptcy />} />
