@@ -52,10 +52,10 @@ export const MegaMenuPracticeAreas = () => {
           >
             <area.icon className="h-5 w-5 text-accent mt-0.5" />
             <div>
-              <h3 className="font-semibold text-sm text-foreground">
+              <h3 className="font-semibold text-sm text-white">
                 {area.title}
               </h3>
-              <p className="text-xs text-muted-foreground">{area.description}</p>
+              <p className="text-xs text-gray-300">{area.description}</p>
             </div>
           </Link>
         ))}

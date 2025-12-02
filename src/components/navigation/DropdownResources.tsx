@@ -40,10 +40,10 @@ export const DropdownResources = () => {
             >
               <resource.icon className="h-4 w-4 text-accent mt-0.5" />
               <div>
-                <h4 className="font-medium text-sm text-foreground">
+                <h4 className="font-medium text-sm text-white">
                   {resource.title}
                 </h4>
-                <p className="text-xs text-muted-foreground">{resource.description}</p>
+                <p className="text-xs text-gray-300">{resource.description}</p>
               </div>
             </Link>
           </li>

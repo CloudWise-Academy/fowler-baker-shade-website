@@ -35,7 +35,7 @@ export const DropdownAbout = () => {
               className="flex items-center gap-2 p-2 rounded-md hover:bg-accent/10 transition-colors"
             >
               <item.icon className="h-4 w-4 text-accent" />
-              <span className="font-medium text-sm text-foreground">
+              <span className="font-medium text-sm text-white">
                 {item.title}
               </span>
             </Link>

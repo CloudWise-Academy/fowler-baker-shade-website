@@ -35,21 +35,24 @@ export const Navigation = () => {
     setIsMobileMenuOpen(false);
   }, [location]);
 
+  const isHome = location.pathname === '/';
+
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-background/95 backdrop-blur-md shadow-lg"
-          : "bg-background/80 backdrop-blur-sm"
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled || !isHome
+        ? "bg-[hsl(213,82%,9%)]/95 backdrop-blur-md shadow-lg py-2"
+        : "bg-transparent py-6"
+        }`}
     >
-      <div className="container px-4 mx-auto">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
-            <Scale className="h-8 w-8 text-accent transition-colors" />
-            <span className="text-2xl font-bold text-foreground transition-colors">
-              Premier Law
+      <div className="container px-6 mx-auto">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo - Sophisticated Typography */}
+          <Link to="/" className="flex items-center gap-3 group">
+            <Scale className="h-6 w-6 text-[hsl(43,74%,49%)] transition-all duration-300 group-hover:scale-110 group-hover:rotate-12" />
+            <span className="flex flex-col">
+              <span className="text-lg font-display font-bold text-white leading-none group-hover:text-[hsl(43,74%,49%)] transition-colors">
+                Fowler Baker Shade
+              </span>
             </span>
           </Link>
 
@@ -58,12 +61,12 @@ export const Navigation = () => {
             {/* Practice Areas */}
             <HoverCard openDelay={50} closeDelay={100}>
               <HoverCardTrigger asChild>
-                <button className="group inline-flex h-10 items-center justify-center rounded-md px-4 text-sm font-medium text-foreground hover:text-accent transition-colors">
+                <button className="group inline-flex h-10 items-center justify-center rounded-md px-4 text-sm font-accent font-semibold text-white hover:text-[hsl(43,74%,49%)] transition-all duration-300">
                   Practice Areas
-                  <ChevronDown className="ml-1 h-3 w-3 transition duration-200 group-data-[state=open]:rotate-180" />
+                  <ChevronDown className="ml-1 h-3 w-3 transition-all duration-300 group-data-[state=open]:rotate-180" />
                 </button>
               </HoverCardTrigger>
-              <HoverCardContent side="bottom" align="start" sideOffset={6} className="p-0 w-[600px]">
+              <HoverCardContent side="bottom" align="start" sideOffset={8} className="glass-dark p-0 w-[600px] border border-white/10 rounded-xl overflow-hidden">
                 <MegaMenuPracticeAreas />
               </HoverCardContent>
             </HoverCard>
@@ -71,12 +74,12 @@ export const Navigation = () => {
             {/* Locations */}
             <HoverCard openDelay={50} closeDelay={100}>
               <HoverCardTrigger asChild>
-                <button className="group inline-flex h-10 items-center justify-center rounded-md px-4 text-sm font-medium text-foreground hover:text-accent transition-colors">
+                <button className="group inline-flex h-10 items-center justify-center rounded-md px-4 text-sm font-accent font-semibold text-white hover:text-[hsl(43,74%,49%)] transition-all duration-300">
                   Locations
-                  <ChevronDown className="ml-1 h-3 w-3 transition duration-200 group-data-[state=open]:rotate-180" />
+                  <ChevronDown className="ml-1 h-3 w-3 transition-all duration-300 group-data-[state=open]:rotate-180" />
                 </button>
               </HoverCardTrigger>
-              <HoverCardContent side="bottom" align="start" sideOffset={6} className="p-0 w-[500px]">
+              <HoverCardContent side="bottom" align="start" sideOffset={8} className="glass-dark p-0 w-[500px] border border-white/10 rounded-xl overflow-hidden">
                 <MegaMenuLocations />
               </HoverCardContent>
             </HoverCard>
@@ -84,12 +87,12 @@ export const Navigation = () => {
             {/* Resources */}
             <HoverCard openDelay={50} closeDelay={100}>
               <HoverCardTrigger asChild>
-                <button className="group inline-flex h-10 items-center justify-center rounded-md px-4 text-sm font-medium text-foreground hover:text-accent transition-colors">
+                <button className="group inline-flex h-10 items-center justify-center rounded-md px-4 text-sm font-accent font-semibold text-white hover:text-[hsl(43,74%,49%)] transition-all duration-300">
                   Resources
-                  <ChevronDown className="ml-1 h-3 w-3 transition duration-200 group-data-[state=open]:rotate-180" />
+                  <ChevronDown className="ml-1 h-3 w-3 transition-all duration-300 group-data-[state=open]:rotate-180" />
                 </button>
               </HoverCardTrigger>
-              <HoverCardContent side="bottom" align="start" sideOffset={6} className="p-0 w-[280px]">
+              <HoverCardContent side="bottom" align="start" sideOffset={8} className="glass-dark p-0 w-[280px] border border-white/10 rounded-xl overflow-hidden">
                 <DropdownResources />
               </HoverCardContent>
             </HoverCard>
@@ -97,24 +100,24 @@ export const Navigation = () => {
             {/* About */}
             <HoverCard openDelay={50} closeDelay={100}>
               <HoverCardTrigger asChild>
-                <button className="group inline-flex h-10 items-center justify-center rounded-md px-4 text-sm font-medium text-foreground hover:text-accent transition-colors">
+                <button className="group inline-flex h-10 items-center justify-center rounded-md px-4 text-sm font-accent font-semibold text-white hover:text-[hsl(43,74%,49%)] transition-all duration-300">
                   About
-                  <ChevronDown className="ml-1 h-3 w-3 transition duration-200 group-data-[state=open]:rotate-180" />
+                  <ChevronDown className="ml-1 h-3 w-3 transition-all duration-300 group-data-[state=open]:rotate-180" />
                 </button>
               </HoverCardTrigger>
-              <HoverCardContent side="bottom" align="start" sideOffset={6} className="p-0 w-auto">
+              <HoverCardContent side="bottom" align="start" sideOffset={8} className="glass-dark p-0 w-auto border border-white/10 rounded-xl overflow-hidden">
                 <DropdownAbout />
               </HoverCardContent>
             </HoverCard>
 
             <Link
               to="/contact"
-              className="font-medium text-foreground hover:text-accent transition-colors"
+              className="font-accent font-semibold text-sm text-white hover:text-[hsl(43,74%,49%)] transition-all duration-300"
             >
               Contact
             </Link>
 
-            <Button variant="hero" asChild>
+            <Button className="bg-gradient-accent hover:shadow-glow text-[hsl(213,82%,9%)] font-accent font-bold hover:scale-105 transition-all duration-300" asChild>
               <Link to="/contact#contact">Free Consultation</Link>
             </Button>
           </div>

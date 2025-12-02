@@ -1,73 +1,78 @@
-import { Button } from "@/components/ui/button";
-import { Phone, ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
-import heroBackground from "@/assets/hero-background.jpg";
+import { ArrowRight, Star } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image with Overlay */}
-      <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${heroBackground})` }}>
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/85 to-primary/75" />
+    <div className="relative h-screen min-h-[800px] flex items-center overflow-hidden">
+      {/* Premium Background Image */}
+      <div
+        className="absolute inset-0 z-0"
+        style={{
+          backgroundImage: 'url("/hero_bg_premium.png")',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        {/* Subtle Cinematic Gradient - Preserves Image Quality */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[hsl(213,82%,9%)]/90 via-[hsl(213,82%,9%)]/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[hsl(213,82%,9%)] via-transparent to-transparent opacity-80" />
       </div>
 
-      {/* Content */}
-      <div className="container relative z-10 px-4 py-32 mx-auto">
-        <div className="max-w-4xl mx-auto text-center fade-in">
-          <h1 className="text-5xl md:text-7xl font-bold text-primary-foreground mb-6 leading-tight">
-            Trusted joe is a bad ass Legal Advocacy for Johnson City
+      <div className="container relative z-10 px-6 mx-auto h-full flex flex-col justify-center pb-32">
+        <div className="max-w-3xl pt-20">
+          {/* Trust Badge - Minimal & Elegant */}
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/10 text-white/90 font-accent text-xs tracking-widest uppercase mb-8 fade-in-up">
+            <Star className="w-3 h-3 fill-[hsl(43,74%,49%)] text-[hsl(43,74%,49%)]" />
+            <span>Serving Johnson City Since 1975</span>
+          </div>
+
+          {/* Main Headline - Clean & Powerful */}
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white mb-8 leading-[1.1] tracking-tight fade-in-up stagger-1">
+            We Don't Just <br />
+            Handle Cases. <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[hsl(43,74%,49%)] to-[#F5E6CA]">
+              We Protect Futures.
+            </span>
           </h1>
-          <p className="text-xl md:text-2xl text-primary-foreground/90 mb-8 max-w-2xl mx-auto font-light">
-            Over 50 years of combined experience fighting for justice. Your rights deserve exceptional
-            representation—with fast response times and clear communication.
+
+          {/* Subheading - Readable & Human */}
+          <p className="text-xl md:text-2xl text-white/80 mb-12 max-w-2xl font-light leading-relaxed fade-in-up stagger-2">
+            Experience the peace of mind that comes from having a dedicated legal team treating you like family, not just another file number.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Button size="xl" variant="hero" className="group" asChild>
-              <a href="tel:+14239286106">
-                <Phone className="mr-2 h-5 w-5" />
-                Call (423) 928-6106
-                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-              </a>
-            </Button>
-            <Button
-              size="xl"
-              variant="outline"
-              className="bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/20 hover:text-primary-foreground backdrop-blur-sm"
-              asChild
+          {/* Minimal Actions */}
+          <div className="flex flex-col sm:flex-row gap-6 fade-in-up stagger-3">
+            <Link
+              to="/contact"
+              className="group px-8 py-4 bg-[hsl(43,74%,49%)] hover:bg-[hsl(41,100%,38%)] text-white font-accent font-bold rounded-lg transition-all duration-300 flex items-center justify-center gap-2 shadow-lg hover:shadow-[hsl(43,74%,49%)]/20"
             >
-              <Link to="/contact#contact">Free Consultation</Link>
-            </Button>
-          </div>
+              Start Your Conversation
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </Link>
 
-          {/* Trust Indicators */}
-          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
-            <div className="text-center">
-              <div className="text-4xl font-bold text-accent mb-2">50+</div>
-              <div className="text-sm text-primary-foreground/80 uppercase tracking-wider">Years Combined</div>
-            </div>
-            <div className="text-center border-x border-primary-foreground/20">
-              <div className="text-4xl font-bold text-accent mb-2">1,000+</div>
-              <div className="text-sm text-primary-foreground/80 uppercase tracking-wider">Cases Won</div>
-            </div>
-            <div className="text-center border-r md:border-r border-primary-foreground/20">
-              <div className="text-4xl font-bold text-accent mb-2">$50M+</div>
-              <div className="text-sm text-primary-foreground/80 uppercase tracking-wider">Recovered</div>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-accent mb-2">&lt; 1 HR</div>
-              <div className="text-sm text-primary-foreground/80 uppercase tracking-wider">Response Time</div>
-            </div>
+            <Link
+              to="/about"
+              className="px-8 py-4 text-white font-accent font-semibold hover:text-[hsl(43,74%,49%)] transition-colors flex items-center justify-center gap-2"
+            >
+              Meet The Partners
+            </Link>
           </div>
         </div>
       </div>
 
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <div className="w-6 h-10 border-2 border-primary-foreground/30 rounded-full flex items-start justify-center p-2">
-          <div className="w-1.5 h-3 bg-primary-foreground/50 rounded-full" />
+      {/* Ultra-Minimal Bottom Bar */}
+      <div className="absolute bottom-0 left-0 right-0 border-t border-white/5 bg-[hsl(213,82%,9%)]/30 backdrop-blur-sm py-6">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-wrap justify-between items-center gap-8 text-white/60 font-accent text-sm tracking-wider uppercase">
+            <span>Honest Counsel</span>
+            <span className="hidden sm:inline">•</span>
+            <span>Aggressive Representation</span>
+            <span className="hidden sm:inline">•</span>
+            <span>Unwavering Support</span>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 };
+
